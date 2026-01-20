@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 0 0% 4%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 4%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 4%;
+
+    --primary: 0 0% 4%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 4%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 358 82% 51%;
+    --accent-foreground: 0 0% 98%;
+    
+    --accent-dark: 0 100% 28%;
+
+    --destructive: 358 82% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 358 82% 51%;
+
+    --radius: 0.5rem;
+
+    /* Custom tokens - Brand Colors */
+    --dont-quit-red: 358 82% 51%;
+    --built-black: 0 0% 4%;
+    --dont-quit-dark-red: 0 100% 28%;
+    --toneup-white: 0 0% 98%;
+    --hero-gradient: linear-gradient(135deg, hsl(0 0% 4%) 0%, hsl(0 0% 15%) 100%);
+    --accent-glow: 0 0 40px hsl(358 82% 51% / 0.3);
+    --text-shadow: 0 2px 10px hsl(0 0% 0% / 0.3);
+  }
+
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 4%;
+
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 358 82% 51%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 358 82% 40%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 358 82% 51%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent to-red-400;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(to bottom, hsl(0 0% 0% / 0.7) 0%, hsl(0 0% 0% / 0.5) 50%, hsl(0 0% 0% / 0.8) 100%);
+  }
+
+  .section-dark {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  .section-light {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .btn-accent {
+    @apply bg-accent text-accent-foreground font-display text-lg uppercase tracking-wider px-8 py-4 hover:bg-red-600 transition-all duration-300 hover:scale-105 hover:shadow-lg;
+  }
+
+  .btn-outline-light {
+    @apply border-2 border-white text-white font-display text-lg uppercase tracking-wider px-8 py-4 hover:bg-white hover:text-primary transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:scale-[1.02] hover:shadow-xl;
+  }
+}
+
+/* Animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(358 82% 51% / 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px hsl(358 82% 51% / 0.6);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
